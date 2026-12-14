@@ -3,8 +3,9 @@ import { Schema, model } from "mongoose";
 const mentorSchema = new Schema({
     id:{
         type:Schema.Types.ObjectId,
-        ref:"Accounts",
-        required:true
+        ref:"Account",
+        required:true,
+        unique:true
     },
     userName: {
         type: String,

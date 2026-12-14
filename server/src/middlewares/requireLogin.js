@@ -9,7 +9,7 @@ export function requireLogin(req, res, next) {
     }
     else {
         try {
-            let decodedToken = jwt.verify(token, process.env.SECRET_KEY);
+            req.user = jwt.verify(token, process.env.SECRET_KEY);
         }
         catch (err) {
             return res.status(401).json({ success: false, message: "Unauthorized access" })

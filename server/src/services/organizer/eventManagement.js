@@ -2,14 +2,13 @@ import exp from "express";
 import { Event } from "../../models/EventModel.js";
 import { requireLogin } from "../../middlewares/requireLogin.js"
 import { verifyRole } from "../../middlewares/verifyRole.js";
-import jwt from "jsonwebtoken";
 
 
 export const organizerRouter = exp.Router();
 
 organizerRouter.post("/event/post", requireLogin, verifyRole("organizer"), async (req, res) => {
     // get organizer Id
-    const id = jwt.verify(req.cookies.token,process.env.SECRET_KEY).id;
+    const id = req.user.id;
     // get the details of event from body of req
     const { eventName, theme, mode, venue, startDate, endDate, registrationStart, registrationEnd, minTeamSize, maxTeamSize, rules, bannerImage } = req.body;
     // store the details in event document
@@ -38,7 +37,7 @@ organizerRouter.post("/event/post", requireLogin, verifyRole("organizer"), async
 
 organizerRouter.get("/event/get", requireLogin, verifyRole("organizer"), async (req, res) => {
     // get the id of the logged in organizer
-    const id = jwt.verify(req.cookies.token,process.env.SECRET_KEY).id;
+    const id = req.user.id;
     // get all event by id 
     const eventData = await Event.find({ organizerId: id });
     // send the response

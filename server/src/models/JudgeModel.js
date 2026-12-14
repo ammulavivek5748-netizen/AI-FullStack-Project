@@ -4,7 +4,8 @@ const judgeSchema = new Schema({
     id:{
         type:Schema.Types.ObjectId,
         ref:"Account",
-        required:true
+        required:true,
+        unique:true
     },
     userName: {
         type: String,
