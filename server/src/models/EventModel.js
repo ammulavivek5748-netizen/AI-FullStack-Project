@@ -8,7 +8,8 @@ const eventSchema = new Schema({
         unique:true
     },
     organizerId: {
-        type:String,
+        type:Schema.Types.ObjectId,
+        ref: "Organizer",
         required:true,
         trim:true
     },
